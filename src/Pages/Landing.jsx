@@ -1,9 +1,9 @@
 import React from "react";
 import Lenis from "lenis";
+import { Link } from "react-router-dom";
 
 // Components
-import Canva from "../Components/Canva";
-import Hunter from "../Components/Hunter";
+import Footer from "../Components/Common/Footer";
 import BigButton from "../Components/Buttons/BigButton";
 
 // Icons
@@ -21,21 +21,19 @@ import {
 const NAV_CENTER_LINKS = [
   {
     label: "HOME",
+    path: "/",
   },
   {
-    label: "BIKE",
+    label: "PRIVACY",
+    path: "/privacy",
   },
   {
-    label: "PERFORMANCE",
+    label: "ABOUT",
+    path: "/about",
   },
   {
-    label: "DESIGN",
-  },
-  {
-    label: "GALLERY",
-  },
-  {
-    label: "ACCESSORIES",
+    label: "CONTACT",
+    path: "/contact",
   },
 ];
 
@@ -111,35 +109,41 @@ function Landing() {
             />
           </div>
 
-          {/* CENTER */}
+          {/* Right */}
           <div className="flex items-start gap-[3.5vw]">
             {NAV_CENTER_LINKS.map((e, i) => (
-              <div
+              <Link
                 key={i}
-                className="flex flex-col gap-[0.5vw] justify-center items-center"
+                to={e.path}
+                className="group flex flex-col gap-[0.5vw] justify-center items-center
+      transition-all duration-300 hover:-translate-y-1"
               >
                 <h6
-                  className={`text-[0.65vw] font-extrabold font-[Inter] ${
-                    i !== 0 ? "text-[#31333a]" : "text-[#121820]"
-                  }`}
+                  className={`text-[0.65vw] font-extrabold font-[Inter]
+        transition-colors duration-300
+        group-hover:text-blue-600 ${
+          i !== 0 ? "text-[#31333a]" : "text-[#121820]"
+        }`}
                 >
                   {e.label}
                 </h6>
 
-                {i === 0 && (
-                  <hr className="w-full border-[1.6px] border-blue-600 rounded-full" />
-                )}
-              </div>
+                <hr
+                  className={`w-0 border-0 h-[1.6px] bg-blue-600 rounded-full
+        transition-all duration-300 group-hover:w-full
+        ${i === 0 ? "w-full" : ""}`}
+                />
+              </Link>
             ))}
           </div>
 
-          {/* RIGHT */}
+          {/* RIGHT
           <div className="flex items-center justify-center gap-[0.5vw]">
             <h6 className="text-[0.65vw] font-extrabold font-[Inter] text-gray-900">
               MENU
             </h6>
             <Menu className="text-gray-900" />
-          </div>
+          </div> */}
         </nav>
 
         {/* MAIN HERO CONTENT */}
@@ -396,19 +400,7 @@ function Landing() {
           </div>
         </div>
 
-        <footer className="w-full px-16 py-10 flex justify-between items-center">
-          <img src="/Images/Logo.png" className="w-[150px]" alt="" />
-
-          <div className="flex gap-16">
-            <h6 className="font-[Inter] text-[0.8vw] font-semibold">BIKE</h6>
-            <h6 className="font-[Inter] text-[0.8vw] font-semibold">SERVICE</h6>
-            <h6 className="font-[Inter] text-[0.8vw] font-semibold">RIDES</h6>
-            <h6 className="font-[Inter] text-[0.8vw] font-semibold">
-              STORE LOCATOR
-            </h6>
-            <h6 className="font-[Inter] text-[0.8vw] font-semibold">SUPPORT</h6>
-          </div>
-        </footer>
+        <Footer />
       </div>
     </div>
   );
